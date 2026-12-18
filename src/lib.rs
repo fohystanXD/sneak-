@@ -121,17 +121,15 @@ impl ServerMod for SneakMiner {
     }
 
     fn tick(&mut self, _tick: u64) {
-        // The commands need a player online, so the objectives wait for the first one.
         if !self.ready {
-            if server_commands::run(SETUP[0], None, OP).is_err() {
-                return;
-            }
-            for line in &SETUP[1..] {
+            // The objectives may already exist (the world was used before): that error does not matter.
+            for line in SETUP {
                 let _ = server_commands::run(line, None, OP);
             }
-            self.ready = true;
         }
-        for line in EACH_TICK {
+        // The commands need a player online, so this fails until one joins; then it keeps working.
+        self.ready = server_commands::run(EACH_TICK[0], None, OP).is_ok();
+        for line in &EACH_TICK[1..] {
             let _ = server_commands::run(line, None, OP);
         }
     }

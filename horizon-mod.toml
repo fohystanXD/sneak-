@@ -1,0 +1,15 @@
+id = "sneak_miner"
+name = "Sneak Miner"
+version = "1.0.0"
+description = "Sneak and break a block: up to 63 more blocks of the same kind around it break with it (64 in all), with the right tool in hand, renamed EXCAVATOR at an anvil. /sneakminer turns it off or on for you."
+authors = ["fohystanXD"]
+api = "0.3"
+side = "server"
+capabilities = ["players", "world", "server-commands"]
+minecraft = "26.3"
+license = "MIT"
+
+[contact]
+homepage = "https://github.com/fohystanXD/VPPPP"
+sources = "https://github.com/fohystanXD/VPPPP"
+issues = "https://github.com/fohystanXD/VPPPP/issues"
